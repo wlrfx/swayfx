@@ -495,6 +495,7 @@ struct sway_config {
 	bool smart_corner_radius;
 
 	float default_dim_inactive;
+	float default_saturation;
 	struct {
 		float unfocused[4];
 		float urgent[4];
