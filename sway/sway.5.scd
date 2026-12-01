@@ -713,6 +713,11 @@ The default colors are:
 	Adjusts the dimming of inactive windows between 0.0 (no dimming) and 1.0
 	(fully dimmed) while 0.0 is the default value.
 
+*default_saturation* <value>
+	Sets the saturation of every window that has not been given one of its
+	own, between 0 (fully grey) and 4, where 1 is the window as it is and
+	anything above it oversaturates. Default value: *1.0*
+
 *dim_inactive* <value>
 	This can only be used with a *for_window* rule.
 	Adjusts the dimming of a window, matching the rule, between 0.0 (no dimming) 
@@ -991,6 +996,22 @@ The default colors are:
 *opacity* [set|plus|minus] <value>
 	Adjusts the opacity of the window between 0 (completely transparent) and
 	1 (completely opaque). If the operation is omitted, _set_ will be used.
+
+*saturation* [set|plus|minus] <value>
+	Adjusts the saturation of the window between 0 (fully grey) and 4, where
+	1 is the window as it is and anything above it oversaturates. If the
+	operation is omitted, _set_ will be used.
+
+*saturation* gradient <from> <to> [<degrees>]
+	Ramps the saturation across the window, _from_ at one edge and _to_ at
+	the other. _degrees_ turns the ramp the same way a colour gradient's
+	does: 0 (the default) runs left to right, 90 runs bottom to top.
+	Stepping the endpoints is how a window is washed to grey over time
+	rather than switched to it in one frame.
+
+*saturation* unset
+	Drops the window's own saturation, so it follows *default_saturation*
+	again.
 
 *tiling_drag*  enable|disable|toggle
 	Sets whether or not tiling containers can be dragged with the mouse. If

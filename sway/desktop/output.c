@@ -278,6 +278,16 @@ void output_configure_scene(struct sway_output *output, struct wlr_scene_node *n
 	}
 	int corner_radius = closest_con && container_has_corner_radius(closest_con) ?
 		closest_con->corner_radius : 0;
+	float saturation[2] = {
+		config->default_saturation,
+		config->default_saturation,
+	};
+	float saturation_degrees = 0.0f;
+	if (closest_con && closest_con->saturation[0] >= 0) {
+		saturation[0] = closest_con->saturation[0];
+		saturation[1] = closest_con->saturation[1];
+		saturation_degrees = closest_con->saturation_degrees;
+	}
 
 	if (node->type == WLR_SCENE_NODE_BUFFER) {
 		struct wlr_scene_buffer *buffer = wlr_scene_buffer_from_node(node);
@@ -303,6 +313,8 @@ void output_configure_scene(struct sway_output *output, struct wlr_scene_node *n
 		}
 
 		wlr_scene_buffer_set_opacity(buffer, opacity);
+		wlr_scene_buffer_set_saturation_gradient(buffer, saturation[0],
+			saturation[1], saturation_degrees);
 
 		if (wlr_layer_surface) {
 			configure_layer_shell_surface(buffer, wlr_layer_surface->data);

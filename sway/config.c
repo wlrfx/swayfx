@@ -357,6 +357,7 @@ static void config_defaults(struct sway_config *config) {
 	config->smart_corner_radius = false;
 
 	config->default_dim_inactive = 0.0f;
+	config->default_saturation = 1.0f;
 	color_to_rgba(config->dim_inactive_colors.unfocused, 0x000000FF);
 	color_to_rgba(config->dim_inactive_colors.urgent, 0x900000FF);
 
