@@ -41,8 +41,14 @@ if is_freebsd
 endif
 
 # Execute the scenefx subproject, if any
+# Build it as a static library: scenefx redefines wlroots' wlr_scene_* API and
+# only shadows libwlroots if the dynamic linker finds its definitions first.
+# A shared libscenefx cannot guarantee that (HardenedBSD's rtld randomises the
+# DT_NEEDED order), so keep the definitions in the sway executable itself.
+# See https://github.com/wlrfx/swayfx/issues/633
 subproject(
 	'scenefx',
+	default_options: ['default_library=static', 'examples=false'],
 	required: false,
 )
 scenefx = dependency('scenefx-0.5', fallback: 'scenefx')
