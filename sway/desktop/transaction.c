@@ -745,11 +745,22 @@ static void arrange_container(struct sway_container *con,
 			con->animation_state.to_y == y &&
 			con->animation_state.to_width == width &&
 			con->animation_state.to_height == height) {
-		if (!con->animation_state.animation.initialized ||
-				con->animation_state.animation.progress >= 1.0f) {
-			_arrange_container(con, width, height, x, y, title_bar, gaps);
+		if (con->animation_state.animation.initialized &&
+				con->animation_state.animation.progress < 1.0f) {
+			return;
 		}
-		return;
+		// The target inside the parent is unchanged, but the parent itself may
+		// have moved or been replaced (e.g. `swap` between two containers that
+		// each fill their own split). Compare where the container is on screen
+		// with where it was last drawn, and animate the move if they differ.
+		int lx, ly;
+		wlr_scene_node_coords(&con->scene_tree->node, &lx, &ly);
+		if (con->animation_state.from_x == -1 ||
+				(lx == con->animation_state.current_global_x &&
+				 ly == con->animation_state.current_global_y)) {
+			_arrange_container(con, width, height, x, y, title_bar, gaps);
+			return;
+		}
 	}
 
 	con->animation_state.to_x = x;
