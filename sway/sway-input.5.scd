@@ -204,9 +204,8 @@ The following commands may only be used in the configuration file.
 	Changes the scroll factor for the specified input device. Scroll speed will
 	be scaled by the given value, which must be non-negative.
 
-*input* <identifier> scroll_method none|two_finger|edge|on_button_down|circular
-	Changes the scroll method for the specified input device. _circular_ is
-	intended for circular touchpads and requires libinput 1.32 or newer.
+*input* <identifier> scroll_method none|two_finger|edge|on_button_down
+	Changes the scroll method for the specified input device.
 
 *input* <identifier> tap enabled|disabled
 	Enables or disables tap for specified input device.
