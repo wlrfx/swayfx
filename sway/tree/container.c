@@ -114,6 +114,8 @@ struct sway_container *container_create(struct sway_view *view) {
 	c->pending.layout = L_NONE;
 	c->view = view;
 	c->alpha = 1.0f;
+	c->saturation[0] = -1.0f;
+	c->saturation[1] = -1.0f;
 	c->marks = create_list();
 
 	c->corner_radius = config->corner_radius;

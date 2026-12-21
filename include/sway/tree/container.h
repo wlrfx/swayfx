@@ -146,6 +146,11 @@ struct sway_container {
 	struct wlr_box transform;
 
 	float alpha;
+	// Saturation at each end of a gradient across the container, and the
+	// gradient's angle in degrees. A first value below 0 means the
+	// container has none of its own and follows default_saturation.
+	float saturation[2];
+	float saturation_degrees;
 
 	int corner_radius;
 	bool blur_enabled;
